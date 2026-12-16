@@ -1205,6 +1205,8 @@ mypy_path = [
     "$MYPY_CONFIG_FILE_DIR/providers/cloudant/tests",
     "$MYPY_CONFIG_FILE_DIR/providers/cncf/kubernetes/src",
     "$MYPY_CONFIG_FILE_DIR/providers/cncf/kubernetes/tests",
+    "$MYPY_CONFIG_FILE_DIR/providers/cncf/oras/src",
+    "$MYPY_CONFIG_FILE_DIR/providers/cncf/oras/tests",
     "$MYPY_CONFIG_FILE_DIR/providers/cohere/src",
     "$MYPY_CONFIG_FILE_DIR/providers/cohere/tests",
     "$MYPY_CONFIG_FILE_DIR/providers/common/ai/src",
@@ -1305,8 +1307,6 @@ mypy_path = [
     "$MYPY_CONFIG_FILE_DIR/providers/opsgenie/tests",
     "$MYPY_CONFIG_FILE_DIR/providers/oracle/src",
     "$MYPY_CONFIG_FILE_DIR/providers/oracle/tests",
-    "$MYPY_CONFIG_FILE_DIR/providers/oras/src",
-    "$MYPY_CONFIG_FILE_DIR/providers/oras/tests",
     "$MYPY_CONFIG_FILE_DIR/providers/pagerduty/src",
     "$MYPY_CONFIG_FILE_DIR/providers/pagerduty/tests",
     "$MYPY_CONFIG_FILE_DIR/providers/papermill/src",
@@ -1535,6 +1535,7 @@ apache-airflow-providers-celery = false
 apache-airflow-providers-clickhousedb = false
 apache-airflow-providers-cloudant = false
 apache-airflow-providers-cncf-kubernetes = false
+apache-airflow-providers-cncf-oras = false
 apache-airflow-providers-cohere = false
 apache-airflow-providers-common-ai = false
 apache-airflow-providers-common-compat = false
@@ -1585,7 +1586,6 @@ apache-airflow-providers-openlineage = false
 apache-airflow-providers-opensearch = false
 apache-airflow-providers-opsgenie = false
 apache-airflow-providers-oracle = false
-apache-airflow-providers-oras = false
 apache-airflow-providers-pagerduty = false
 apache-airflow-providers-papermill = false
 apache-airflow-providers-pgvector = false
@@ -1730,6 +1730,7 @@ apache-airflow-providers-celery = false
 apache-airflow-providers-clickhousedb = false
 apache-airflow-providers-cloudant = false
 apache-airflow-providers-cncf-kubernetes = false
+apache-airflow-providers-cncf-oras = false
 apache-airflow-providers-cohere = false
 apache-airflow-providers-common-ai = false
 apache-airflow-providers-common-compat = false
@@ -1780,7 +1781,6 @@ apache-airflow-providers-openlineage = false
 apache-airflow-providers-opensearch = false
 apache-airflow-providers-opsgenie = false
 apache-airflow-providers-oracle = false
-apache-airflow-providers-oras = false
 apache-airflow-providers-pagerduty = false
 apache-airflow-providers-papermill = false
 apache-airflow-providers-pgvector = false
@@ -1906,6 +1906,7 @@ apache-airflow-providers-celery = { workspace = true }
 apache-airflow-providers-clickhousedb = { workspace = true }
 apache-airflow-providers-cloudant = { workspace = true }
 apache-airflow-providers-cncf-kubernetes = { workspace = true }
+apache-airflow-providers-cncf-oras = { workspace = true }
 apache-airflow-providers-cohere = { workspace = true }
 apache-airflow-providers-common-ai = { workspace = true }
 apache-airflow-providers-common-compat = { workspace = true }
@@ -1956,7 +1957,6 @@ apache-airflow-providers-openlineage = { workspace = true }
 apache-airflow-providers-opensearch = { workspace = true }
 apache-airflow-providers-opsgenie = { workspace = true }
 apache-airflow-providers-oracle = { workspace = true }
-apache-airflow-providers-oras = { workspace = true }
 apache-airflow-providers-pagerduty = { workspace = true }
 apache-airflow-providers-papermill = { workspace = true }
 apache-airflow-providers-pgvector = { workspace = true }
@@ -2055,6 +2055,7 @@ members = [
     "providers/clickhousedb",
     "providers/cloudant",
     "providers/cncf/kubernetes",
+    "providers/cncf/oras",
     "providers/cohere",
     "providers/common/ai",
     "providers/common/compat",
@@ -2105,7 +2106,6 @@ members = [
     "providers/opensearch",
     "providers/opsgenie",
     "providers/oracle",
-    "providers/oras",
     "providers/pagerduty",
     "providers/papermill",
     "providers/pgvector",
