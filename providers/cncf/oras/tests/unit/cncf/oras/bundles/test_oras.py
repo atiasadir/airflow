@@ -35,6 +35,7 @@ import time_machine
 import airflow.providers.cncf.oras.bundles.oras as bundle_module
 from airflow.dag_processing.bundles.base import BaseDagBundle, BundleUsageTrackingManager, BundleVersionLock
 from airflow.providers.cncf.oras.bundles.oras import OrasDagBundle
+from airflow.providers.cncf.oras.credentials.azure import AzureContainerRegistryCredentialProvider
 from airflow.providers.cncf.oras.exceptions import OrasTimeoutError
 
 from tests_common.test_utils.config import conf_vars
@@ -1262,3 +1263,44 @@ def test_tracking_revision_cleanup_failure_does_not_fail_bundle(
     assert first_revision.is_dir()
     assert get_current_version(bundle) == DIGEST_A
     assert (bundle.path / "project" / "dag.py").read_text() == "VERSION = 'a'\n"
+
+
+AZURE_CLASSPATH = f"{AzureContainerRegistryCredentialProvider.__module__}.{AzureContainerRegistryCredentialProvider.__name__}"
+
+
+def test_bundle_builds_credential_provider_from_configuration(
+    bundle_storage: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    hook = FakeOrasHook(DIGEST_A, {DIGEST_A: build_artifact("a")})
+    received: list[dict[str, Any]] = []
+
+    def factory(**kwargs: Any) -> OrasHook:
+        received.append(kwargs)
+        return cast("OrasHook", hook)
+
+    monkeypatch.setattr(bundle_module, "OrasHook", factory)
+    bundle = OrasDagBundle(
+        name="credential-provider",
+        repository="registry.test/example/dags",
+        credential_provider={"classpath": AZURE_CLASSPATH, "kwargs": {"client_id": "client-id"}},
+    )
+
+    bundle.initialize()
+
+    provider = bundle.credential_provider
+    assert isinstance(provider, AzureContainerRegistryCredentialProvider)
+    assert provider.client_id == "client-id"
+    assert received
+    assert all(kwargs["credential_provider"] is provider for kwargs in received)
+    assert get_current_version(bundle) == DIGEST_A
+
+
+@pytest.mark.usefixtures("bundle_storage")
+def test_bundle_rejects_invalid_credential_provider_configuration() -> None:
+    with pytest.raises(ValueError, match="dotted path"):
+        OrasDagBundle(
+            name="credential-provider",
+            repository="registry.test/example/dags",
+            credential_provider={"classpath": "invalid"},
+        )
